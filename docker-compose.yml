@@ -1,0 +1,14 @@
+services:
+  revise-aloud:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. Leave empty and the app still works with its built-in checker.
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

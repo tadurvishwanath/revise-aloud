@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revise Aloud · Explain it. Know you've got it.</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Revise <span>Aloud</span></div>
+    <nav>
+      <button class="nav-btn active" data-screen="home">Home</button>
+      <button class="nav-btn" data-screen="history">History</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="screen-home" class="screen active">
+      <p class="tagline">Explain what you revised. I'll tell you if it's right.</p>
+
+      <div class="pickers">
+        <label>Field
+          <select id="field-select"></select>
+        </label>
+        <label>Chapter
+          <select id="chapter-select"></select>
+        </label>
+        <label>I'll speak in
+          <select id="lang-select">
+            <option value="en">English (or mixed)</option>
+            <option value="hi">Hindi · हिंदी</option>
+            <option value="te">Telugu · తెలుగు</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="mic-wrap">
+        <button id="mic-btn" class="mic" aria-label="Start speaking">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg>
+        </button>
+        <p id="mic-hint" class="hint">Tap the mic and say the chapter you revised</p>
+      </div>
+
+      <div id="tutor" class="tutor" aria-live="polite"></div>
+
+      <div id="listen-panel" class="listen-panel hidden">
+        <div class="listen-head">
+          <span class="rec-dot"></span> Listening
+          <span id="timer" class="timer">0:00 / 2:00</span>
+        </div>
+        <div id="transcript" class="transcript"></div>
+        <button id="done-btn" class="btn gold">Done, check my revision</button>
+      </div>
+
+      <div id="type-panel" class="type-panel hidden">
+        <p>Speech isn't available here. Type your explanation instead:</p>
+        <textarea id="type-box" rows="5" placeholder="Explain the chapter in your own words..."></textarea>
+        <button id="type-btn" class="btn gold">Check my explanation</button>
+      </div>
+
+      <div class="demo-row">
+        <button id="demo-btn" class="btn link">No mic? Try a sample answer</button>
+        <span id="ai-badge" class="badge"></span>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="screen-feedback" class="screen">
+      <h2 id="fb-title"></h2>
+      <div id="verdict" class="verdict hidden"></div>
+
+      <div class="cards">
+        <article class="card good">
+          <h3>What you got right</h3>
+          <ul id="card-right"></ul>
+        </article>
+        <article class="card miss">
+          <h3>What you missed</h3>
+          <ul id="card-missed"></ul>
+        </article>
+        <article class="card warn">
+          <h3>Mistakes students often make in this chapter</h3>
+          <ul id="card-mistakes"></ul>
+        </article>
+      </div>
+
+      <div id="ai-note" class="ai-note hidden"></div>
+
+      <div id="followup" class="followup">
+        <h3>One question for you</h3>
+        <p id="fu-question"></p>
+        <div class="fu-actions">
+          <button id="fu-mic" class="btn gold">🎤 Answer by voice</button>
+          <input id="fu-text" type="text" placeholder="or type your answer">
+          <button id="fu-send" class="btn">Send</button>
+        </div>
+        <p id="fu-result" class="fu-result"></p>
+      </div>
+
+      <details class="heard">
+        <summary>What I heard</summary>
+        <p id="heard-text"></p>
+      </details>
+
+      <button id="again-btn" class="btn">Check another chapter</button>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="screen-history" class="screen">
+      <h2>Chapters you've checked</h2>
+      <ul id="history-list" class="history"></ul>
+      <button id="clear-history" class="btn link">Clear history</button>
+    </section>
+  </main>
+
+  <script src="/js/engine.js"></script>
+  <script src="/js/chapters.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
