@@ -503,7 +503,7 @@
   async function requestAiNote(text) {
     if (!state.aiEnabled) return;
     try {
-      const res = await fetch('/api/ai-feedback', {
+      const res = await fetch('api/ai-feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -626,13 +626,13 @@
     if (!SR) showTyping();
     if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); // warm up voice list
 
-    fetch('/api/config')
+    fetch('api/config')
       .then((r) => r.json())
       .then((cfg) => {
         state.aiEnabled = Boolean(cfg.aiEnabled);
         el.aiBadge.textContent = state.aiEnabled ? 'AI tutor note: on' : 'AI key not set · built-in checker';
       })
-      .catch(() => { el.aiBadge.textContent = 'Offline · built-in checker'; });
+      .catch(() => { el.aiBadge.textContent = 'Built-in checker (no AI key)'; });
 
     renderHistory();
   }
