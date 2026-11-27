@@ -23,24 +23,24 @@ test('sample answers cover all six points of their own chapter', () => {
 });
 
 test('mixed Telugu-English explanation is understood', () => {
-  const ch = byId('profit-loss');
-  const said = 'Profit ante selling price minus cost price. Cost price kante takkuva ki ammithe loss vastundi. ' +
-    'Idi chala simple concept, daily life lo shop lo chustam.';
+  const ch = byId('fixed-variable');
+  const said = 'Fixed cost ante production entha unna maradu, rent laga. Variable cost production perigithe ' +
+    'perugutundi, raw material laga. Idi daily life lo shop lo kuda chustam.';
   const r = E.analyse(said, ch);
   const got = r.covered.map((p) => p.short);
-  assert.ok(got.includes('Profit'));
-  assert.ok(got.includes('Loss'));
-  assert.ok(r.missed.some((p) => p.short === 'Discount'));
+  ['Fixed cost', 'Examples of fixed cost', 'Variable cost', 'Examples of variable cost'].forEach((s) =>
+    assert.ok(got.includes(s), s));
+  assert.ok(r.missed.some((p) => p.short === 'Per-unit behaviour'));
 });
 
-test('glossary fixes mishearings like "prophet"', () => {
-  const out = E.applyGlossary('My prophet is selling prize minus cost prize', byId('profit-loss').glossary);
-  assert.equal(out, 'my profit is selling price minus cost price');
+test('glossary fixes mishearings like "fix cost"', () => {
+  const out = E.applyGlossary('Rent is a fix cost but raw meterial is very able', byId('fixed-variable').glossary);
+  assert.equal(out, 'rent is a fixed cost but raw material is variable');
 });
 
 test('very short answers are flagged', () => {
-  assert.equal(E.analyse('profit is gain', byId('profit-loss')).status, 'too_short');
-  assert.equal(E.analyse('   ', byId('profit-loss')).status, 'empty');
+  assert.equal(E.analyse('rent is fixed', byId('fixed-variable')).status, 'too_short');
+  assert.equal(E.analyse('   ', byId('fixed-variable')).status, 'empty');
 });
 
 test('explaining the wrong chapter is detected', () => {
@@ -52,21 +52,23 @@ test('explaining the wrong chapter is detected', () => {
 
 test('chapter names are recognised from speech', () => {
   assert.equal(E.matchChapterName('I revised the heart today', CHAPTERS).id, 'human-heart');
-  assert.equal(E.matchChapterName('profit and loss', CHAPTERS).id, 'profit-loss');
+  assert.equal(E.matchChapterName('fixed and variable cost', CHAPTERS).id, 'fixed-variable');
   assert.equal(E.matchChapterName('బిజ్లీ', CHAPTERS), null);
   assert.equal(E.matchChapterName('bijli', CHAPTERS).id, 'electricity');
 });
 
 test('follow-up targets the first missed point and checks answers', () => {
-  const ch = byId('profit-loss');
-  const r = E.analyse('Cost price is the buying price and selling price is when we sell. Profit is SP minus CP ' +
-    'and loss is when we sell for less money than we paid for it.', ch);
+  const ch = byId('fixed-variable');
+  const r = E.analyse('Fixed cost remains the same like rent and salary. Variable cost changes with production ' +
+    'like raw material and packing, more units means more cost.', ch);
   const fu = E.pickFollowUp(r, ch);
   assert.equal(fu.short, r.missed[0].short);
-  const pen = ch.points.find((p) => p.short === 'Profit');
-  assert.ok(E.checkAnswer('it is 2 rupees profit', pen));
-  assert.ok(E.checkAnswer('rendu rupayalu', pen));
-  assert.ok(!E.checkAnswer('12 rupees', pen));
+  const perUnit = ch.points.find((p) => p.short === 'Per-unit behaviour');
+  assert.ok(E.checkAnswer('100 rupees per unit', perUnit));
+  assert.ok(E.checkAnswer('vanda rupayalu', perUnit));
+  assert.ok(!E.checkAnswer('1000 rupees', perUnit));
+  const total = ch.points.find((p) => p.short === 'Total cost');
+  assert.ok(E.checkAnswer('8,000 rupees', total));
 });
 
 test('verdict is ready only with at most one gap and a correct follow-up', () => {
@@ -90,5 +92,5 @@ test('yes / no / check commands in three languages', () => {
 test('dominant language follows the script', () => {
   assert.equal(E.dominantLanguage('ఇది చాలా సులభం'), 'te');
   assert.equal(E.dominantLanguage('यह बहुत आसान है'), 'hi');
-  assert.equal(E.dominantLanguage('profit ante gain'), 'en');
+  assert.equal(E.dominantLanguage('fixed cost ante rent'), 'en');
 });

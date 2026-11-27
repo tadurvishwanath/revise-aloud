@@ -62,7 +62,7 @@
     return groups.every((group) => hasAny(text, group));
   }
 
-  /** Fix common mishearings, e.g. "prophet" -> "profit". */
+  /** Fix common mishearings, e.g. "fix cost" -> "fixed cost". */
   function applyGlossary(text, glossary) {
     let out = normalize(text);
     Object.keys(glossary || {}).forEach((heard) => {
@@ -136,7 +136,7 @@
     return null;
   }
 
-  /** Turn a spoken chapter name ("heart", "profit and loss") into a chapter. */
+  /** Turn a spoken chapter name ("heart", "fixed cost") into a chapter. */
   function matchChapterName(spoken, chapters) {
     const t = normalize(spoken);
     if (!t) return null;

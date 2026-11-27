@@ -41,7 +41,7 @@ Without a key, the app shows *"AI key not set · built-in checker"* and everythi
 ## The voice flow
 
 1. Tap the mic. The app asks: *"Which chapter did you revise today?"*
-2. Say the chapter, for example "heart" or "profit and loss". The app picks it and says: *"Explain it to me in your own words."*
+2. Say the chapter, for example "heart" or "fixed cost". The app picks it and says: *"Explain it to me in your own words."*
 3. Speak for up to 2 minutes, with a live transcript and timer on screen.
 4. The app says *"Let me check"* and matches your explanation against the chapter's key points by meaning,
    not exact words, in English, Hindi and Telugu.
@@ -54,7 +54,7 @@ Without a key, the app shows *"AI key not set · built-in checker"* and everythi
 | Situation | What the app does |
 |---|---|
 | Noise or unclear audio | *"I couldn't hear that clearly. Please say it once more."* It keeps what was already captured |
-| Misheard subject term ("prophet") | A glossary fixes it to "profit". If it's still unsure, the app asks *"Did you mean …?"* (yes or no by voice) |
+| Misheard subject term ("fix cost", "very able") | A glossary fixes it to "fixed cost" or "variable". If it's still unsure, the app asks *"Did you mean …?"* (yes or no by voice) |
 | Mixed languages | Accepted fully. The app never asks you to switch language |
 | 8 seconds of silence | *"Shall I check now, or do you want to continue?"* |
 | Explanation fits another chapter | *"This sounds like The Human Heart. Did you mean that chapter?"* |
@@ -66,7 +66,7 @@ Without a key, the app shows *"AI key not set · built-in checker"* and everythi
 
 | Field | Chapter |
 |---|---|
-| Commerce | Profit and Loss |
+| Commerce | Fixed Cost vs Variable Cost |
 | Medicine | The Human Heart |
 | Engineering | Basics of Electricity |
 

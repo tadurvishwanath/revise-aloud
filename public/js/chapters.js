@@ -8,93 +8,102 @@
 (function (root) {
   const CHAPTERS = [
     {
-      id: 'profit-loss',
+      id: 'fixed-variable',
       field: 'Commerce',
-      title: 'Profit and Loss',
-      aliases: ['profit and loss', 'profit loss', 'profit', 'loss', 'labh hani', 'లాభ నష్టాలు', 'लाभ और हानि'],
+      title: 'Fixed Cost vs Variable Cost',
+      aliases: ['fixed cost vs variable cost', 'fixed cost and variable cost', 'fixed and variable cost',
+        'fixed vs variable', 'fixed cost', 'variable cost', 'cost behaviour', 'cost behavior',
+        'స్థిర వ్యయం', 'स्थिर लागत'],
       points: [
         {
-          short: 'Cost price',
-          label: 'Cost price (CP) is the amount paid to buy an item.',
-          match: [['cost price', 'cp', 'buying price', 'purchase price', 'కొన్న', 'ఖరీదు', 'खरीद', 'kharid', 'konna']],
-          followUp: {
-            question: 'What do we call the price at which a shopkeeper buys goods?',
-            answer: [['cost price', 'cp', 'buying price', 'purchase price', 'కొన్న', 'खरीद']],
-          },
-        },
-        {
-          short: 'Selling price',
-          label: 'Selling price (SP) is the amount you get when you sell the item.',
-          match: [['selling price', 'sp', 'sale price', 'sold', 'sell', 'అమ్మిన', 'అమ్మితే', 'बेच', 'ammithe', 'bech']],
-          followUp: {
-            question: 'What do we call the price at which goods are sold?',
-            answer: [['selling price', 'sp', 'sale price', 'అమ్మిన', 'बेच']],
-          },
-        },
-        {
-          short: 'Profit',
-          label: 'Profit = SP − CP. It happens when the selling price is more than the cost price.',
+          short: 'Fixed cost',
+          label: 'Fixed cost stays the same in total, whether you produce more or less (within a range).',
           match: [
-            ['profit', 'gain', 'labh', 'laabh', 'labham', 'fayda', 'munafa', 'లాభం', 'लाभ', 'मुनाफा', 'फायदा'],
-            ['minus', 'more than', 'greater', 'higher', 'extra', 'ekkuva', 'zyada', 'jyada', 'ఎక్కువ', 'ज़्यादा', 'ज्यादा'],
+            ['fixed cost', 'fixed costs', 'fixed', 'sthira', 'స్థిర', 'स्थिर', 'फिक्स्ड'],
+            ['same', 'constant', 'does not change', 'doesn t change', 'doesnt change', 'don t change', 'not change',
+              'no change', 'remain', 'remains', 'unchanged', 'maradu', 'maaradu', 'badalta nahi', 'badalti nahi',
+              'మారదు', 'नहीं बदल'],
           ],
           followUp: {
-            question: 'If you buy a pen for 10 rupees and sell it for 12, what is your profit?',
-            answer: [['2', 'two', 'rendu', 'do', 'రెండు', 'दो']],
+            question: 'A factory makes zero units this month. Which cost does it still have to pay: fixed or variable?',
+            answer: [['fixed', 'sthira', 'స్థిర', 'स्थिर', 'फिक्स्ड']],
           },
         },
         {
-          short: 'Loss',
-          label: 'Loss = CP − SP. It happens when the selling price is less than the cost price.',
-          match: [
-            ['loss', 'nashtam', 'nuksan', 'nuksaan', 'ghata', 'hani', 'నష్టం', 'नुकसान', 'घाटा', 'हानि'],
-            ['less', 'lower', 'below', 'minus', 'takkuva', 'kam', 'తక్కువ', 'कम'],
-          ],
+          short: 'Examples of fixed cost',
+          label: 'Examples of fixed cost: rent, manager salary, insurance, depreciation.',
+          match: [['rent', 'salary', 'salaries', 'insurance', 'depreciation', 'emi', 'kiraya', 'adde', 'jeetham',
+            'అద్దె', 'జీతం', 'किराया', 'वेतन', 'तनख्वाह']],
           followUp: {
-            question: 'You buy a bag for 500 rupees and sell it for 450. Is it profit or loss, and how much?',
-            answer: [
-              ['loss', 'nashtam', 'nuksan', 'ghata', 'నష్టం', 'नुकसान', 'घाटा'],
-              ['50', 'fifty', 'yabhai', 'pachas', 'యాభై', 'पचास'],
-            ],
+            question: 'Give one example of a fixed cost for a small shop.',
+            answer: [['rent', 'salary', 'salaries', 'insurance', 'depreciation', 'emi', 'kiraya', 'adde',
+              'అద్దె', 'జీతం', 'किराया', 'वेतन']],
           },
         },
         {
-          short: 'Profit and loss percentage',
-          label: 'Profit % and loss % are always calculated on the cost price.',
+          short: 'Variable cost',
+          label: 'Variable cost changes in total with output: more units, more variable cost.',
           match: [
-            ['percent', 'percentage', 'shatam', 'pratishat', 'శాతం', 'प्रतिशत'],
-            ['cost price', 'cp', 'buying price', 'కొన్న', 'खरीद'],
+            ['variable cost', 'variable costs', 'variable', 'వేరియబుల్', 'परिवर्तनशील', 'वेरिएबल'],
+            ['change', 'changes', 'increase', 'increases', 'more', 'proportion', 'depends', 'depend', 'perugu',
+              'perugutundi', 'peruguthundi', 'perigithe', 'badhta', 'badhti', 'పెరుగు', 'మారు', 'बढ़', 'बदल'],
           ],
           followUp: {
-            question: 'On which price do we always calculate profit percentage?',
-            answer: [['cost price', 'cp', 'buying price', 'కొన్న', 'खरीद']],
+            question: 'If production doubles, what happens to the total variable cost?',
+            answer: [['double', 'doubles', 'doubled', 'twice', 'two times', '2 times', 'increase', 'increases',
+              'rettimpu', 'doguna', 'రెట్టింపు', 'दोगुना', 'बढ़']],
           },
         },
         {
-          short: 'Discount',
-          label: 'Discount is given on the marked price (MRP) and reduces the selling price.',
+          short: 'Examples of variable cost',
+          label: 'Examples of variable cost: raw material, packing, fuel, sales commission, piece-rate wages.',
+          match: [['raw material', 'raw materials', 'material', 'materials', 'packing', 'packaging', 'fuel',
+            'commission', 'piece rate', 'direct labour', 'direct labor', 'wages', 'mudi saruku', 'kachcha maal',
+            'ముడి', 'సరుకు', 'कच्चा', 'माल']],
+          followUp: {
+            question: 'Give one example of a variable cost.',
+            answer: [['raw material', 'material', 'packing', 'packaging', 'fuel', 'commission', 'wages', 'piece rate',
+              'ముడి', 'సరుకు', 'कच्चा']],
+          },
+        },
+        {
+          short: 'Per-unit behaviour',
+          label: 'Per unit, fixed cost falls as output rises, while variable cost per unit stays the same.',
           match: [
-            ['discount', 'rebate', 'offer', 'chhoot', 'డిస్కౌంట్', 'छूट', 'डिस्काउंट'],
-            ['marked price', 'mrp', 'list price', 'printed price', 'label price', 'reduce', 'less', 'takkuva', 'kam'],
+            ['per unit', 'each unit', 'one unit', 'unit ki', 'ప్రతి యూనిట్', 'యూనిట్ కి', 'प्रति यूनिट', 'हर यूनिट'],
+            ['decrease', 'decreases', 'falls', 'fall', 'reduce', 'reduces', 'comes down', 'goes down', 'less',
+              'takkuva', 'taggutundi', 'kam', 'ghat', 'తగ్గు', 'घट', 'कम'],
           ],
           followUp: {
-            question: 'A shirt has an MRP of 1000 rupees with a 10 percent discount. How much do you pay?',
-            answer: [['900', 'nine hundred', 'తొమ్మిది వందలు', 'नौ सौ']],
+            question: 'Rent is 10,000 rupees a month. If you make 100 units, what is the rent per unit?',
+            answer: [['100', 'hundred', 'vanda', 'sau', 'వంద', 'सौ']],
+          },
+        },
+        {
+          short: 'Total cost',
+          label: 'Total cost = fixed cost + variable cost.',
+          match: [
+            ['total cost', 'total costs', 'motham', 'kul lagat', 'మొత్తం', 'कुल लागत'],
+            ['fixed', 'plus', 'add', 'sum', 'together', 'kalipi', 'జోడించి', 'కలిపి', 'जोड़'],
+          ],
+          followUp: {
+            question: 'Fixed cost is 5,000 rupees and variable cost is 3,000 rupees. What is the total cost?',
+            answer: [['8000', '8 000', 'eight thousand', 'enimidi velu', 'aath hazar', 'ఎనిమిది వేలు', 'आठ हजार']],
           },
         },
       ],
       mistakes: [
-        'Calculating profit % on the selling price instead of the cost price.',
-        'Mixing up the marked price (MRP) with the cost price.',
-        'Adding discount % and profit % directly instead of working step by step.',
+        'Saying fixed cost never changes. It stays fixed only within a range of output and time; rent can still rise next year.',
+        'Mixing up total and per unit: total variable cost changes with output, but variable cost per unit stays the same.',
+        'Calling piece-rate wages a fixed cost. If pay depends on units made, it is a variable cost.',
       ],
-      glossary: { prophet: 'profit', prophets: 'profit', 'cost prize': 'cost price', 'selling prize': 'selling price',
-        'cost prise': 'cost price', 'sale prize': 'sale price', 'discounts': 'discount', 'm r p': 'mrp' },
-      confirm: { lost: 'loss', prize: 'price' },
-      sample: 'Cost price ante we buy the item at that price, selling price is the price at which we sell it. ' +
-        'If selling price is more than cost price we get profit, profit is SP minus CP. If we sell for less than ' +
-        'cost price it is a loss. Profit percentage is always calculated on cost price. Discount is given on the ' +
-        'marked price, so the selling price becomes less.',
+      glossary: { 'fix cost': 'fixed cost', 'fixed cast': 'fixed cost', 'variable cast': 'variable cost',
+        'very able': 'variable', 'vary able': 'variable', 'raw meterial': 'raw material', 'packaging': 'packing' },
+      confirm: { vegetable: 'variable', cast: 'cost' },
+      sample: 'Fixed cost is the cost which remains the same whatever the production, like rent, salary of the ' +
+        'manager and insurance. Variable cost changes with production, if we make more units the variable cost ' +
+        'increases, for example raw material and packing. Per unit, fixed cost comes down when we produce more ' +
+        'units, but variable cost per unit stays the same. Total cost is fixed cost plus variable cost.',
     },
     {
       id: 'human-heart',
