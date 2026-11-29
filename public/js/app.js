@@ -30,6 +30,7 @@
       followup_intro: 'One question for you.',
       correct: "That's right.",
       not_quite: 'Not quite.',
+      try_again: 'Try once more.',
       ready: 'This chapter is ready.',
       revise: 'Revise this part again: {part}.',
       fallback: "Speech isn't working here, so you can type your answer instead.",
@@ -51,6 +52,7 @@
       followup_intro: 'आपके लिए एक सवाल।',
       correct: 'बिल्कुल सही।',
       not_quite: 'पूरा सही नहीं है।',
+      try_again: 'एक बार फिर कोशिश कीजिए।',
       ready: 'यह चैप्टर तैयार है।',
       revise: 'इस हिस्से को फिर से रिवाइज़ कीजिए: {part}।',
       fallback: 'यहाँ आवाज़ काम नहीं कर रही, आप अपना जवाब टाइप कर सकते हैं।',
@@ -72,6 +74,7 @@
       followup_intro: 'మీకు ఒక ప్రశ్న.',
       correct: 'సరిగ్గా చెప్పారు.',
       not_quite: 'పూర్తిగా సరిగ్గా లేదు.',
+      try_again: 'ఇంకొక్కసారి ప్రయత్నించండి.',
       ready: 'ఈ చాప్టర్ సిద్ధంగా ఉంది.',
       revise: 'ఈ భాగాన్ని మళ్ళీ రివైజ్ చేయండి: {part}.',
       fallback: 'ఇక్కడ వాయిస్ పని చేయడం లేదు, మీ సమాధానం టైప్ చేయవచ్చు.',
@@ -311,7 +314,7 @@
     stopRecording();
     Object.assign(state, {
       finalText: '', interimText: '', startedAt: 0, shortTries: 0, silencePrompts: 0,
-      result: null, followUp: null, followUpTries: 0, answered: false, source: 'voice', replyLang: state.lang,
+      result: null, followUp: null, followUpTries: 0, answerTries: 0, answered: false, source: 'voice', replyLang: state.lang,
     });
     el.transcript.textContent = '';
     el.listenPanel.classList.add('hidden');
@@ -437,6 +440,7 @@
     state.result = r;
     state.answered = false;
     state.followUpTries = 0;
+    state.answerTries = 0;
     el.fbTitle.textContent = `${ch.title} · ${ch.field}`;
     el.verdict.className = 'verdict hidden';
     fillList(el.right, r.covered.map((p) => p.label), 'Nothing yet. Try explaining the basics first.');
@@ -483,7 +487,21 @@
     if (state.answered || !state.followUp || !answer.trim()) return;
     state.answered = true;
     const point = state.followUp;
-    const ok = E.checkAnswer(answer, point);
+    const ok = E.checkAnswer(answer, point, state.chapter.glossary);
+    state.answerTries = (state.answerTries || 0) + 1;
+
+    if (!ok && state.answerTries < 2) {
+      // One more chance: the first answer may simply have been misheard.
+      el.fuResult.textContent = `${t('not_quite')} ${t('try_again')}`;
+      el.fuResult.className = 'fu-result not';
+      await speak(t('not_quite') + ' ' + t('try_again'), state.replyLang);
+      state.answered = false;
+      el.fuText.value = '';
+      if (voiceOk()) answerByVoice();
+      else el.fuText.focus();
+      return;
+    }
+
     el.fuResult.textContent = ok ? `✓ ${t('correct')} ${point.label}` : `${t('not_quite')} ${point.label}`;
     el.fuResult.className = 'fu-result ' + (ok ? 'ok' : 'not');
     await speak(ok ? t('correct') : t('not_quite'), state.replyLang);

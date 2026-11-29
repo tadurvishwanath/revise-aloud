@@ -98,7 +98,8 @@
         'Calling piece-rate wages a fixed cost. If pay depends on units made, it is a variable cost.',
       ],
       glossary: { 'fix cost': 'fixed cost', 'fixed cast': 'fixed cost', 'variable cast': 'variable cost',
-        'very able': 'variable', 'vary able': 'variable', 'raw meterial': 'raw material', 'packaging': 'packing' },
+        'very able': 'variable', 'vary able': 'variable', 'raw meterial': 'raw material', 'packaging': 'packing',
+        torrent: 'rent', rant: 'rent', rend: 'rent', 'hundred rupees': '100 rupees' },
       confirm: { vegetable: 'variable', cast: 'cost' },
       sample: 'Fixed cost is the cost which remains the same whatever the production, like rent, salary of the ' +
         'manager and insurance. Variable cost changes with production, if we make more units the variable cost ' +

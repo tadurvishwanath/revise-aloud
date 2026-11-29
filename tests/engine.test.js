@@ -94,3 +94,11 @@ test('dominant language follows the script', () => {
   assert.equal(E.dominantLanguage('यह बहुत आसान है'), 'hi');
   assert.equal(E.dominantLanguage('fixed cost ante rent'), 'en');
 });
+
+test('follow-up answers are corrected for mishearings ("torrent" -> "rent")', () => {
+  const ch = byId('fixed-variable');
+  const ex = ch.points.find((p) => p.short === 'Examples of fixed cost');
+  assert.ok(E.checkAnswer('torrent', ex, ch.glossary));
+  assert.ok(E.checkAnswer('rent', ex, ch.glossary));
+  assert.ok(!E.checkAnswer('raw material', ex, ch.glossary));
+});

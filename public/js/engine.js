@@ -161,8 +161,8 @@
     return pool[Math.floor(rand() * pool.length)] || chapter.points[0];
   }
 
-  function checkAnswer(answer, point) {
-    const clean = normalize(answer);
+  function checkAnswer(answer, point, glossary) {
+    const clean = applyGlossary(answer, glossary);
     if (!clean || !point.followUp) return false;
     return matchesGroups(clean, point.followUp.answer);
   }
