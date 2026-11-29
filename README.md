@@ -16,6 +16,9 @@ or a mix of them, and the app replies within a minute:
 
 Every check is saved on the device in **History**.
 
+🔗 **Try it live:** https://tadurvishwanath.github.io/revise-aloud/ (open in Chrome or Edge and allow the microphone)
+🎬 **Demo video:** https://youtu.be/XZB92a9FlEc
+
 ## Run it (one command)
 
 ```bash
